@@ -1,7 +1,7 @@
 --[[
-    NAM THẦN HUB
+    NAM THẦN HUB V4.8 - LOTUS STYLE UI
     - REALKID HUB lên đầu.
-    - Tab "KEY REALKID" riêng biệt để Copy Key.
+    - Nút Copy Key nằm trong tab "KHÁC".
 ]]
 
 local Players = game:GetService("Players")
@@ -268,17 +268,17 @@ Layout.Parent = List
 Layout.Padding = UDim.new(0, 6)
 Layout.SortOrder = Enum.SortOrder.LayoutOrder
 
--- Khung chứa nội dung của Tab KEY REALKID
-local KeyView = Instance.new("Frame")
-KeyView.Parent = Content
-KeyView.Position = UDim2.new(0, 0, 0, 45)
-KeyView.Size = UDim2.new(1, 0, 1, -45)
-KeyView.BackgroundTransparency = 1
-KeyView.ZIndex = 5
-KeyView.Visible = false
+-- Khung chứa nội dung của Tab KHÁC (Nút Copy Key)
+local OtherView = Instance.new("Frame")
+OtherView.Parent = Content
+OtherView.Position = UDim2.new(0, 0, 0, 45)
+OtherView.Size = UDim2.new(1, 0, 1, -45)
+OtherView.BackgroundTransparency = 1
+OtherView.ZIndex = 5
+OtherView.Visible = false
 
 local CopyKeyBtn = Instance.new("TextButton")
-CopyKeyBtn.Parent = KeyView
+CopyKeyBtn.Parent = OtherView
 CopyKeyBtn.Position = UDim2.new(0, 12, 0, 20)
 CopyKeyBtn.Size = UDim2.new(1, -24, 0, 40)
 CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 80, 120) 
@@ -290,7 +290,7 @@ corner(CopyKeyBtn, 6)
 stroke(CopyKeyBtn, ACCENT, 1, 0.2)
 
 local KeyText = Instance.new("TextLabel")
-KeyText.Parent = KeyView
+KeyText.Parent = OtherView
 KeyText.Position = UDim2.new(0, 12, 0, 70)
 KeyText.Size = UDim2.new(1, -24, 0, 60)
 KeyText.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
@@ -338,7 +338,7 @@ local Scripts = {
     { Name = "Script PVP", Description = "Yêu cầu Key", URL = "https://raw.githubusercontent.com/cokeboysclient/cokeboys-bloxfruits/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
 }
 
-local Categories = { "BLOX FRUIT", "KEY REALKID", "KHÁC" }
+local Categories = { "BLOX FRUIT", "KHÁC" }
 local currentCategory = "BLOX FRUIT"
 local searchText = ""
 local categoryButtons = {}
@@ -511,12 +511,12 @@ local function SelectCategory(category)
     SectionTitle.Text = string.upper(category)
     
     -- Ẩn/hiện khung chứa tương ứng
-    if category == "KEY REALKID" then
+    if category == "KHÁC" then
         ScriptView.Visible = false
-        KeyView.Visible = true
+        OtherView.Visible = true
     else
         ScriptView.Visible = true
-        KeyView.Visible = false
+        OtherView.Visible = false
     end
 
     for name, button in pairs(categoryButtons) do
