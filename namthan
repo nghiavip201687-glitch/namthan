@@ -1,4 +1,4 @@
--- NAM THAN HUB V6.1 - FULL FIXED
+-- NAM THAN HUB V6.2 - FULL FIXED
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -20,7 +20,7 @@ if not ScreenGui.Parent then ScreenGui.Parent = Player:WaitForChild("PlayerGui")
 
 local BG, PANEL, ROW_BG, ROW_HOVER = Color3.fromRGB(18,18,20), Color3.fromRGB(26,26,30), Color3.fromRGB(34,34,40), Color3.fromRGB(44,44,52)
 local WHITE, GRAY, ACCENT, RED, GREEN = Color3.fromRGB(240,240,240), Color3.fromRGB(150,150,155), Color3.fromRGB(60,120,180), Color3.fromRGB(255,85,85), Color3.fromRGB(100,220,150)
-local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://93421528597671" 
+local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://79178919923649" 
 local REALKID_KEY = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"
 local THACH_KEY = "TRAU_2359EE6A3E3EEF863403A495D5B1BE8B24F9D7B4CC0EF3C3"
 
@@ -282,7 +282,8 @@ local Scripts = {
     { Name = "REALKID KAITUN", Description = "Auto Farm Kaitun (Có Key)", URL = "KAITUN_LOCAL", Category = "BLOX FRUIT", IsKaitun = true },
     { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
     { Name = "NIGHT HUB", Description = "Yêu cầu Key", URL = "https://nighthub.site/loader.lua", Category = "BLOX FRUIT" },
-    { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v5.luau"))()", Category = "BLOX FRUIT" },
+    -- ĐÃ FIX REDZ HUB THÀNH v5.luau
+    { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v5.luau", Category = "BLOX FRUIT" },
     { Name = "Rubu Basic", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/kazzzmo/nani/refs/heads/main/rububasic.lua", Category = "BLOX FRUIT" },
     { Name = "QuantumX", Description = "Miễn phí, có gom quái", URL = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua", Category = "BLOX FRUIT" },
     { Name = "Ovaz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Ovaz/v5.luau", Category = "BLOX FRUIT" },
