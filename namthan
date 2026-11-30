@@ -1,7 +1,7 @@
 --[[
-    NAM THẦN HUB V4.3 - LOTUS STYLE UI
-    - Nút bấm script sử dụng ảnh ID: 79952630014164 (to, rõ, có viền).
-    - Mở lên là vào thẳng giao diện chính (không Intro).
+    NAM THẦN HUB V4.7 - LOTUS STYLE UI
+    - REALKID HUB lên đầu.
+    - Tab "KEY REALKID" riêng biệt để Copy Key.
 ]]
 
 local Players = game:GetService("Players")
@@ -42,7 +42,10 @@ local GREEN = Color3.fromRGB(100, 220, 150)
 
 -- ID Ảnh
 local HUB_IMAGE_ID = "rbxassetid://90501441047642" 
-local SCRIPT_BUTTON_IMAGE_ID = "rbxassetid://94234411670127"
+local EYE_BUTTON_IMAGE_ID = "rbxassetid://93421528597671" 
+
+-- KEY REALKID
+local REALKID_KEY = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"
 
 local function corner(parent, radius)
     local c = Instance.new("UICorner")
@@ -215,9 +218,17 @@ SectionTitle.Font = Enum.Font.GothamBold
 SectionTitle.TextSize = 14
 SectionTitle.TextXAlignment = Enum.TextXAlignment.Left
 
+-- Khung chứa nội dung của Tab BLOX FRUIT
+local ScriptView = Instance.new("Frame")
+ScriptView.Parent = Content
+ScriptView.Position = UDim2.new(0, 0, 0, 45)
+ScriptView.Size = UDim2.new(1, 0, 1, -45)
+ScriptView.BackgroundTransparency = 1
+ScriptView.ZIndex = 5
+
 local ContentSearch = Instance.new("TextBox")
-ContentSearch.Parent = Content
-ContentSearch.Position = UDim2.new(0, 12, 0, 40)
+ContentSearch.Parent = ScriptView
+ContentSearch.Position = UDim2.new(0, 12, 0, 0)
 ContentSearch.Size = UDim2.new(1, -24, 0, 32)
 ContentSearch.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
 ContentSearch.BackgroundTransparency = 0.3
@@ -241,9 +252,9 @@ SearchIcon2.TextColor3 = GRAY
 SearchIcon2.TextSize = 12
 
 local List = Instance.new("ScrollingFrame")
-List.Parent = Content
-List.Position = UDim2.new(0, 12, 0, 80)
-List.Size = UDim2.new(1, -24, 1, -100)
+List.Parent = ScriptView
+List.Position = UDim2.new(0, 12, 0, 38)
+List.Size = UDim2.new(1, -24, 1, -58)
 List.BackgroundTransparency = 1
 List.BorderSizePixel = 0
 List.ScrollBarThickness = 4
@@ -257,6 +268,52 @@ Layout.Parent = List
 Layout.Padding = UDim.new(0, 6)
 Layout.SortOrder = Enum.SortOrder.LayoutOrder
 
+-- Khung chứa nội dung của Tab KEY REALKID
+local KeyView = Instance.new("Frame")
+KeyView.Parent = Content
+KeyView.Position = UDim2.new(0, 0, 0, 45)
+KeyView.Size = UDim2.new(1, 0, 1, -45)
+KeyView.BackgroundTransparency = 1
+KeyView.ZIndex = 5
+KeyView.Visible = false
+
+local CopyKeyBtn = Instance.new("TextButton")
+CopyKeyBtn.Parent = KeyView
+CopyKeyBtn.Position = UDim2.new(0, 12, 0, 20)
+CopyKeyBtn.Size = UDim2.new(1, -24, 0, 40)
+CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 80, 120) 
+CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
+CopyKeyBtn.TextColor3 = WHITE
+CopyKeyBtn.TextSize = 12
+CopyKeyBtn.Font = Enum.Font.GothamBold
+corner(CopyKeyBtn, 6)
+stroke(CopyKeyBtn, ACCENT, 1, 0.2)
+
+local KeyText = Instance.new("TextLabel")
+KeyText.Parent = KeyView
+KeyText.Position = UDim2.new(0, 12, 0, 70)
+KeyText.Size = UDim2.new(1, -24, 0, 60)
+KeyText.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+KeyText.Text = REALKID_KEY
+KeyText.TextColor3 = GRAY
+KeyText.TextSize = 10
+KeyText.Font = Enum.Font.Code
+KeyText.TextWrapped = true
+corner(KeyText, 4)
+
+CopyKeyBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(REALKID_KEY)
+        CopyKeyBtn.Text = "✅ ĐÃ COPY KEY!"
+        CopyKeyBtn.BackgroundColor3 = GREEN
+        task.wait(2)
+        CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
+        CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 80, 120)
+    else
+        CopyKeyBtn.Text = "❌ KHÔNG HỖ TRỢ COPY"
+    end
+end)
+
 local Status = Instance.new("TextLabel")
 Status.Parent = Content
 Status.Position = UDim2.new(0, 14, 1, -24)
@@ -268,8 +325,9 @@ Status.Font = Enum.Font.Gotham
 Status.TextSize = 10
 Status.TextXAlignment = Enum.TextXAlignment.Left
 
--- ==================== DỮ LIỆU SCRIPT ====================
+-- ==================== DỮ LIỆU SCRIPT (REALKID LÊN ĐẦU) ====================
 local Scripts = {
+    { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
     { Name = "NIGHT HUB", Description = "Yêu cầu Key", URL = "https://nighthub.site/loader.lua", Category = "BLOX FRUIT" },
     { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v4.luau", Category = "BLOX FRUIT" },
     { Name = "Rubu Basic", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/kazzzmo/nani/refs/heads/main/rububasic.lua", Category = "BLOX FRUIT" },
@@ -278,10 +336,9 @@ local Scripts = {
     { Name = "Sunz", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Sunz/v4.luau", Category = "BLOX FRUIT" },
     { Name = "Aquamarine HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Aquamarine/v5.luau", Category = "BLOX FRUIT" },
     { Name = "Script PVP", Description = "Yêu cầu Key", URL = "https://raw.githubusercontent.com/cokeboysclient/cokeboys-bloxfruits/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
-    { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
 }
 
-local Categories = { "BLOX FRUIT", "KHÁC" }
+local Categories = { "BLOX FRUIT", "KEY REALKID", "KHÁC" }
 local currentCategory = "BLOX FRUIT"
 local searchText = ""
 local categoryButtons = {}
@@ -405,31 +462,23 @@ local function CreateRow(data)
     Description.Font = Enum.Font.Gotham
     Description.TextXAlignment = Enum.TextXAlignment.Left
 
-    local MenuBtn = Instance.new("ImageButton")
-    MenuBtn.Parent = Row
-    MenuBtn.AnchorPoint = Vector2.new(1, 0.5)
-    MenuBtn.Position = UDim2.new(1, -12, 0.5, 0)
-    MenuBtn.Size = UDim2.new(0, 32, 0, 32)
-    MenuBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
-    MenuBtn.BackgroundTransparency = 0.2
-    MenuBtn.Image = SCRIPT_BUTTON_IMAGE_ID
-    MenuBtn.ScaleType = Enum.ScaleType.Stretch
-    corner(MenuBtn, 6)
-    stroke(MenuBtn, ACCENT, 1.5, 0.2)
+    local EyeBtn = Instance.new("ImageButton")
+    EyeBtn.Parent = Row
+    EyeBtn.AnchorPoint = Vector2.new(1, 0.5)
+    EyeBtn.Position = UDim2.new(1, -12, 0.5, 0)
+    EyeBtn.Size = UDim2.new(0, 34, 0, 34)
+    EyeBtn.BackgroundTransparency = 1
+    EyeBtn.Image = EYE_BUTTON_IMAGE_ID
+    EyeBtn.ScaleType = Enum.ScaleType.Fit
+    corner(EyeBtn, 100)
 
+    EyeBtn.MouseEnter:Connect(function() EyeBtn.ImageTransparency = 0.3 end)
+    EyeBtn.MouseLeave:Connect(function() EyeBtn.ImageTransparency = 0 end)
+    
     Row.MouseEnter:Connect(function() Row.BackgroundColor3 = ROW_HOVER end)
     Row.MouseLeave:Connect(function() Row.BackgroundColor3 = ROW_BG end)
     
-    MenuBtn.MouseEnter:Connect(function() 
-        MenuBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
-        MenuBtn.Size = UDim2.new(0, 34, 0, 34)
-    end)
-    MenuBtn.MouseLeave:Connect(function() 
-        MenuBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
-        MenuBtn.Size = UDim2.new(0, 32, 0, 32)
-    end)
-    
-    MenuBtn.MouseButton1Click:Connect(function() ShowScriptMenu(data, MenuBtn) end)
+    EyeBtn.MouseButton1Click:Connect(function() ShowScriptMenu(data, EyeBtn) end)
 end
 
 local function Refresh()
@@ -460,6 +509,16 @@ end
 local function SelectCategory(category)
     currentCategory = category
     SectionTitle.Text = string.upper(category)
+    
+    -- Ẩn/hiện khung chứa tương ứng
+    if category == "KEY REALKID" then
+        ScriptView.Visible = false
+        KeyView.Visible = true
+    else
+        ScriptView.Visible = true
+        KeyView.Visible = false
+    end
+
     for name, button in pairs(categoryButtons) do
         local selected = name == category
         button.TextColor3 = selected and WHITE or GRAY
