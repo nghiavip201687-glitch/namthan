@@ -282,7 +282,7 @@ local Scripts = {
     { Name = "REALKID KAITUN", Description = "Auto Farm Kaitun (Có Key)", URL = "KAITUN_LOCAL", Category = "BLOX FRUIT", IsKaitun = true },
     { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
     { Name = "NIGHT HUB", Description = "Yêu cầu Key", URL = "https://nighthub.site/loader.lua", Category = "BLOX FRUIT" },
-    { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v4.luau", Category = "BLOX FRUIT" },
+    { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v5.luau"))()", Category = "BLOX FRUIT" },
     { Name = "Rubu Basic", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/kazzzmo/nani/refs/heads/main/rububasic.lua", Category = "BLOX FRUIT" },
     { Name = "QuantumX", Description = "Miễn phí, có gom quái", URL = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua", Category = "BLOX FRUIT" },
     { Name = "Ovaz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Ovaz/v5.luau", Category = "BLOX FRUIT" },
