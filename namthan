@@ -1,9 +1,7 @@
 --[[
-    NAM THẦN HUB V3.7 - LOTUS STYLE UI (FULL CLEAR BACKGROUND + REALKID)
-    - Đã đổi tên từ MEMAYBEO thành NAM THẦN.
-    - Ảnh nền ID 90501441047642 rõ hoàn toàn.
-    - Các bảng hơi trong suốt để thấy màu ảnh.
-    - Đã thêm REALKID HUB.
+    NAM THẦN HUB V4.3 - LOTUS STYLE UI
+    - Nút bấm script sử dụng ảnh ID: 79952630014164 (to, rõ, có viền).
+    - Mở lên là vào thẳng giao diện chính (không Intro).
 ]]
 
 local Players = game:GetService("Players")
@@ -42,7 +40,9 @@ local ACCENT = Color3.fromRGB(60, 120, 180)
 local RED = Color3.fromRGB(255, 85, 85)
 local GREEN = Color3.fromRGB(100, 220, 150)
 
-local HUB_IMAGE_ID = "rbxassetid://90501441047642"
+-- ID Ảnh
+local HUB_IMAGE_ID = "rbxassetid://90501441047642" 
+local SCRIPT_BUTTON_IMAGE_ID = "rbxassetid://94234411670127"
 
 local function corner(parent, radius)
     local c = Instance.new("UICorner")
@@ -73,7 +73,7 @@ Main.ClipsDescendants = true
 corner(Main, 10)
 stroke(Main, Color3.fromRGB(70, 70, 75), 1.5, 0.3)
 
--- ẢNH NỀN RÕ HOÀN TOÀN
+-- ẢNH NỀN
 local BackgroundImage = Instance.new("ImageLabel")
 BackgroundImage.Name = "BackgroundImage"
 BackgroundImage.Parent = Main
@@ -375,7 +375,7 @@ end
 local function CreateRow(data)
     local Row = Instance.new("Frame")
     Row.Parent = List
-    Row.Size = UDim2.new(1, -6, 0, 48)
+    Row.Size = UDim2.new(1, -6, 0, 52)
     Row.BackgroundColor3 = ROW_BG
     Row.BackgroundTransparency = 0.45
     Row.BorderSizePixel = 0
@@ -405,24 +405,30 @@ local function CreateRow(data)
     Description.Font = Enum.Font.Gotham
     Description.TextXAlignment = Enum.TextXAlignment.Left
 
-    local MenuBtn = Instance.new("TextButton")
+    local MenuBtn = Instance.new("ImageButton")
     MenuBtn.Parent = Row
     MenuBtn.AnchorPoint = Vector2.new(1, 0.5)
     MenuBtn.Position = UDim2.new(1, -12, 0.5, 0)
-    MenuBtn.Size = UDim2.new(0, 65, 0, 28)
-    MenuBtn.BackgroundColor3 = ACCENT
+    MenuBtn.Size = UDim2.new(0, 32, 0, 32)
+    MenuBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
     MenuBtn.BackgroundTransparency = 0.2
-    MenuBtn.BorderSizePixel = 0
-    MenuBtn.Text = "⋮"
-    MenuBtn.TextColor3 = WHITE
-    MenuBtn.TextSize = 16
-    MenuBtn.Font = Enum.Font.GothamBold
-    corner(MenuBtn, 5)
+    MenuBtn.Image = SCRIPT_BUTTON_IMAGE_ID
+    MenuBtn.ScaleType = Enum.ScaleType.Stretch
+    corner(MenuBtn, 6)
+    stroke(MenuBtn, ACCENT, 1.5, 0.2)
 
     Row.MouseEnter:Connect(function() Row.BackgroundColor3 = ROW_HOVER end)
     Row.MouseLeave:Connect(function() Row.BackgroundColor3 = ROW_BG end)
-    MenuBtn.MouseEnter:Connect(function() MenuBtn.BackgroundColor3 = Color3.fromRGB(80, 150, 210) end)
-    MenuBtn.MouseLeave:Connect(function() MenuBtn.BackgroundColor3 = ACCENT end)
+    
+    MenuBtn.MouseEnter:Connect(function() 
+        MenuBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
+        MenuBtn.Size = UDim2.new(0, 34, 0, 34)
+    end)
+    MenuBtn.MouseLeave:Connect(function() 
+        MenuBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+        MenuBtn.Size = UDim2.new(0, 32, 0, 32)
+    end)
+    
     MenuBtn.MouseButton1Click:Connect(function() ShowScriptMenu(data, MenuBtn) end)
 end
 
