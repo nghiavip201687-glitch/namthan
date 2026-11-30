@@ -1,4 +1,4 @@
--- NAM THAN HUB V6.0 - FINAL FIXED
+-- NAM THAN HUB V6.1 - FULL FIXED
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -22,6 +22,7 @@ local BG, PANEL, ROW_BG, ROW_HOVER = Color3.fromRGB(18,18,20), Color3.fromRGB(26
 local WHITE, GRAY, ACCENT, RED, GREEN = Color3.fromRGB(240,240,240), Color3.fromRGB(150,150,155), Color3.fromRGB(60,120,180), Color3.fromRGB(255,85,85), Color3.fromRGB(100,220,150)
 local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://93421528597671" 
 local REALKID_KEY = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"
+local THACH_KEY = "TRAU_2359EE6A3E3EEF863403A495D5B1BE8B24F9D7B4CC0EF3C3"
 
 local function corner(p, r) local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, r or 6); c.Parent = p; return c end
 local function stroke(p, c, t, tr) local s = Instance.new("UIStroke"); s.Color = c; s.Thickness = t or 1; s.Transparency = tr or 0; s.Parent = p; return s end
@@ -173,9 +174,10 @@ OtherView.Size = UDim2.new(1, 0, 1, -45)
 OtherView.BackgroundTransparency = 1
 OtherView.Visible = false
 
+-- NÚT COPY KEY REALKID
 local CopyKeyBtn = Instance.new("TextButton")
 CopyKeyBtn.Parent = OtherView
-CopyKeyBtn.Position = UDim2.new(0, 12, 0, 20)
+CopyKeyBtn.Position = UDim2.new(0, 12, 0, 10)
 CopyKeyBtn.Size = UDim2.new(1, -24, 0, 40)
 CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40,80,120) 
 CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
@@ -186,8 +188,8 @@ corner(CopyKeyBtn, 6)
 
 local KeyText = Instance.new("TextLabel")
 KeyText.Parent = OtherView
-KeyText.Position = UDim2.new(0, 12, 0, 70)
-KeyText.Size = UDim2.new(1, -24, 0, 60)
+KeyText.Position = UDim2.new(0, 12, 0, 55)
+KeyText.Size = UDim2.new(1, -24, 0, 30)
 KeyText.BackgroundColor3 = Color3.fromRGB(30,30,35)
 KeyText.Text = REALKID_KEY
 KeyText.TextColor3 = GRAY
@@ -199,13 +201,50 @@ corner(KeyText, 4)
 CopyKeyBtn.MouseButton1Click:Connect(function()
     if setclipboard then
         setclipboard(REALKID_KEY)
-        CopyKeyBtn.Text = "✅ ĐÃ COPY KEY!"
+        CopyKeyBtn.Text = "✅ ĐÃ COPY KEY REALKID!"
         CopyKeyBtn.BackgroundColor3 = GREEN
         task.wait(2)
         CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
         CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40,80,120)
     else
         CopyKeyBtn.Text = "❌ KHÔNG HỖ TRỢ COPY"
+    end
+end)
+
+-- NÚT COPY KEY THẠCH
+local CopyThachBtn = Instance.new("TextButton")
+CopyThachBtn.Parent = OtherView
+CopyThachBtn.Position = UDim2.new(0, 12, 0, 100)
+CopyThachBtn.Size = UDim2.new(1, -24, 0, 40)
+CopyThachBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 70) 
+CopyThachBtn.Text = "📋 NHẤN ĐỂ COPY KEY THẠCH"
+CopyThachBtn.TextColor3 = WHITE
+CopyThachBtn.TextSize = 12
+CopyThachBtn.Font = Enum.Font.GothamBold
+corner(CopyThachBtn, 6)
+
+local KeyThachText = Instance.new("TextLabel")
+KeyThachText.Parent = OtherView
+KeyThachText.Position = UDim2.new(0, 12, 0, 145)
+KeyThachText.Size = UDim2.new(1, -24, 0, 30)
+KeyThachText.BackgroundColor3 = Color3.fromRGB(30,30,35)
+KeyThachText.Text = THACH_KEY
+KeyThachText.TextColor3 = GRAY
+KeyThachText.TextSize = 10
+KeyThachText.Font = Enum.Font.Code
+KeyThachText.TextWrapped = true
+corner(KeyThachText, 4)
+
+CopyThachBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(THACH_KEY)
+        CopyThachBtn.Text = "✅ ĐÃ COPY KEY THẠCH!"
+        CopyThachBtn.BackgroundColor3 = GREEN
+        task.wait(2)
+        CopyThachBtn.Text = "📋 NHẤN ĐỂ COPY KEY THẠCH"
+        CopyThachBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 70)
+    else
+        CopyThachBtn.Text = "❌ KHÔNG HỖ TRỢ COPY"
     end
 end)
 
@@ -224,10 +263,7 @@ local KAITUN_SCRIPT = [[
 getgenv().Configs = {
     ["Key"] = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"; 
     ["Quest"] = {
-        ["Evo Race V1"] = true;
-        ["Evo Race V2"] = true;
-        ["RGB Haki"] = true;
-        ["Pull Lerver"] = true;
+        ["Evo Race V1"] = true; ["Evo Race V2"] = true; ["RGB Haki"] = true; ["Pull Lerver"] = true;
     };
     Sword = {
         "Dual-Headed Blade"; "Smoke Admiral"; "Wardens Sword"; "Cutlass"; "Katana"; "Dual Katana"; "Triple Katana"; "Iron Mace"; "Saber"; "Pole (1st Form)"; "Gravity Blade"; "Longsword"; "Rengoku"; "Midnight Blade"; "Soul Cane"; "Bisento"; "Yama"; "Tushita"; "Cursed Dual Katana";
@@ -235,16 +271,9 @@ getgenv().Configs = {
     Gun = {
         "Skull Guitar"; "Kabucha"; "Venom Bow"; "Musket"; "Flintlock"; "Refined Slingshot"; "Magma Blaster"; "Dual Flintlock"; "Cannon"; "Bizarre Revolver"; "Bazooka";
     };
-    ["Auto Active Race V4"] = true;
-    ["FPS Limit"] = 60;
-    ["Auto Load"] = true;
-    ["Boost FPS"] = true;
-    ["Hop Fruits"] = true; 
+    ["Auto Active Race V4"] = true; ["FPS Limit"] = 60; ["Auto Load"] = true; ["Boost FPS"] = true; ["Hop Fruits"] = true; 
     ["Hop Near"] = {Enabled = false; Distance = 500;};
-    ["Webhook"] = {
-        ["URL"] = ""; 
-        ["Interval"] = 300; 
-    };
+    ["Webhook"] = { ["URL"] = ""; ["Interval"] = 300; };
 }
 loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua"))()
 ]]
@@ -306,7 +335,6 @@ local function ShowScriptMenu(data, button)
     Menu.ZIndex = 50
     corner(Menu, 6)
 
-    -- NÚT TẢI SCRIPT (Đã được khôi phục)
     local LoadBtn = Instance.new("TextButton")
     LoadBtn.Parent = Menu
     LoadBtn.Size = UDim2.new(1, -10, 0, 28)
@@ -322,7 +350,6 @@ local function ShowScriptMenu(data, button)
         Menu:Destroy() 
     end)
 
-    -- NÚT COPY URL
     local CopyBtn = Instance.new("TextButton")
     CopyBtn.Parent = Menu
     CopyBtn.Size = UDim2.new(1, -10, 0, 28)
