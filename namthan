@@ -1,4 +1,4 @@
--- NAM THAN HUB V6.2 - FULL FIXED
+-- NAM THAN HUB V7.4 - FULL FIXED
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -21,8 +21,8 @@ if not ScreenGui.Parent then ScreenGui.Parent = Player:WaitForChild("PlayerGui")
 local BG, PANEL, ROW_BG, ROW_HOVER = Color3.fromRGB(18,18,20), Color3.fromRGB(26,26,30), Color3.fromRGB(34,34,40), Color3.fromRGB(44,44,52)
 local WHITE, GRAY, ACCENT, RED, GREEN = Color3.fromRGB(240,240,240), Color3.fromRGB(150,150,155), Color3.fromRGB(60,120,180), Color3.fromRGB(255,85,85), Color3.fromRGB(100,220,150)
 local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://79178919923649" 
-local REALKID_KEY = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"
-local THACH_KEY = "TRAU_2359EE6A3E3EEF863403A495D5B1BE8B24F9D7B4CC0EF3C3"
+local REALKID_KEY = " chx có"
+local THACH_KEY = "chx có"
 
 local function corner(p, r) local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, r or 6); c.Parent = p; return c end
 local function stroke(p, c, t, tr) local s = Instance.new("UIStroke"); s.Color = c; s.Thickness = t or 1; s.Transparency = tr or 0; s.Parent = p; return s end
@@ -61,7 +61,7 @@ Title.BackgroundTransparency = 1
 Title.Position = UDim2.new(0, 14, 0, 0)
 Title.Size = UDim2.new(1, -100, 1, 0)
 Title.Font = Enum.Font.GothamBold
-Title.Text = "NAM THẦN HUB | Blox Fruits"
+Title.Text = "NAM THẦN HUB | Blox Fruits & 99 Night"
 Title.TextColor3 = WHITE
 Title.TextSize = 15
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -279,10 +279,10 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/re
 ]]
 
 local Scripts = {
+    -- BLOX FRUIT
     { Name = "REALKID KAITUN", Description = "Auto Farm Kaitun (Có Key)", URL = "KAITUN_LOCAL", Category = "BLOX FRUIT", IsKaitun = true },
     { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
     { Name = "NIGHT HUB", Description = "Yêu cầu Key", URL = "https://nighthub.site/loader.lua", Category = "BLOX FRUIT" },
-    -- ĐÃ FIX REDZ HUB THÀNH v5.luau
     { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v5.luau", Category = "BLOX FRUIT" },
     { Name = "Rubu Basic", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/kazzzmo/nani/refs/heads/main/rububasic.lua", Category = "BLOX FRUIT" },
     { Name = "QuantumX", Description = "Miễn phí, có gom quái", URL = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua", Category = "BLOX FRUIT" },
@@ -290,9 +290,14 @@ local Scripts = {
     { Name = "Sunz", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Sunz/v4.luau", Category = "BLOX FRUIT" },
     { Name = "Aquamarine HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Aquamarine/v5.luau", Category = "BLOX FRUIT" },
     { Name = "Script PVP", Description = "Yêu cầu Key", URL = "https://raw.githubusercontent.com/cokeboysclient/cokeboys-bloxfruits/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
+    
+    -- 99 NIGHT (Đã xóa VW)
+    { Name = "RINGTA", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/wehibuyfgyuwe/99nights.github.io/refs/heads/main/ringta.lua", Category = "99 NIGHT" },
+    { Name = "KIXDEV", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/Kixdev/99NITF/main/script", Category = "99 NIGHT" },
+    { Name = "FOXNAME", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua", Category = "99 NIGHT" },
 }
 
-local Categories = { "BLOX FRUIT", "KHÁC" }
+local Categories = { "BLOX FRUIT", "99 NIGHT", "KHÁC" }
 local currentCategory, searchText, categoryButtons = "BLOX FRUIT", "", {}
 
 local function SetStatus(msg, color) Status.Text = "● " .. msg; Status.TextColor3 = color or WHITE end
@@ -411,7 +416,7 @@ local function CreateRow(data)
     EyeBtn.BackgroundTransparency = 1
     EyeBtn.Image = EYE_BUTTON_IMAGE_ID
     EyeBtn.ScaleType = Enum.ScaleType.Fit
-    corner(EyeBtn, 100)
+    corner(EyeBtn, 4)
 
     EyeBtn.MouseEnter:Connect(function() EyeBtn.ImageTransparency = 0.3 end)
     EyeBtn.MouseLeave:Connect(function() EyeBtn.ImageTransparency = 0 end)
