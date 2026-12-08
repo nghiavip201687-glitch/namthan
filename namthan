@@ -22,7 +22,7 @@ local BG, PANEL, ROW_BG, ROW_HOVER = Color3.fromRGB(18,18,20), Color3.fromRGB(26
 local WHITE, GRAY, ACCENT, RED, GREEN = Color3.fromRGB(240,240,240), Color3.fromRGB(150,150,155), Color3.fromRGB(60,120,180), Color3.fromRGB(255,85,85), Color3.fromRGB(100,220,150)
 local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://79178919923649" 
 local REALKID_KEY = " chx có"
-local THACH_KEY = "chx có"
+local THACH_KEY = "TRAU_B3A972E95D2F664CB2BA12397A9C0439F148B49B7C398E45"
 
 local function corner(p, r) local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, r or 6); c.Parent = p; return c end
 local function stroke(p, c, t, tr) local s = Instance.new("UIStroke"); s.Color = c; s.Thickness = t or 1; s.Transparency = tr or 0; s.Parent = p; return s end
