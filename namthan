@@ -1,581 +1,406 @@
--- NAM THAN HUB V7.4 - FULL FIXED
+-- =========================================================
+-- KAISER HUB x FLUENT UI (FIX TRIỆT ĐỂ - PLAYERGUI)
+-- =========================================================
+
 local Players = game:GetService("Players")
-local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
-local CoreGui = game:GetService("CoreGui")
 local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
 
-pcall(function()
-    local old = (gethui and gethui()) or CoreGui
-    local gui = old:FindFirstChild("NAM_THAN_HUB")
-    if gui then gui:Destroy() end
+-- 1. TẢI FLUENT UI
+local success, Fluent = pcall(function()
+    return loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+end)
+if not success then warn("[Kaiser Hub] Lỗi tải Fluent UI!"); return end
+
+local success2, SaveManager = pcall(function()
+    return loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+end)
+local success3, InterfaceManager = pcall(function()
+    return loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
 end)
 
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "NAM_THAN_HUB"
-ScreenGui.ResetOnSpawn = false
-ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-pcall(function() ScreenGui.Parent = (gethui and gethui()) or CoreGui end)
-if not ScreenGui.Parent then ScreenGui.Parent = Player:WaitForChild("PlayerGui") end
+-- 2. CẤU HÌNH CỬA SỔ CHÍNH
+local Window = Fluent:CreateWindow({
+    Title = "KAISER HUB",
+    SubTitle = "v1.0 | Kaiser Style",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.RightControl
+})
 
-local BG, PANEL, ROW_BG, ROW_HOVER = Color3.fromRGB(18,18,20), Color3.fromRGB(26,26,30), Color3.fromRGB(34,34,40), Color3.fromRGB(44,44,52)
-local WHITE, GRAY, ACCENT, RED, GREEN = Color3.fromRGB(240,240,240), Color3.fromRGB(150,150,155), Color3.fromRGB(60,120,180), Color3.fromRGB(255,85,85), Color3.fromRGB(100,220,150)
-local HUB_IMAGE_ID, EYE_BUTTON_IMAGE_ID = "rbxassetid://90501441047642", "rbxassetid://79178919923649" 
-local REALKID_KEY = " chx có"
-local THACH_KEY = "TRAU_B3A972E95D2F664CB2BA12397A9C0439F148B49B7C398E45"
-
-local function corner(p, r) local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, r or 6); c.Parent = p; return c end
-local function stroke(p, c, t, tr) local s = Instance.new("UIStroke"); s.Color = c; s.Thickness = t or 1; s.Transparency = tr or 0; s.Parent = p; return s end
-
--- MAIN
-local Main = Instance.new("Frame")
-Main.Name = "Main"
-Main.Parent = ScreenGui
-Main.Size = UDim2.new(0, 640, 0, 480)
-Main.Position = UDim2.new(0.5, -320, 0.5, -240)
-Main.BackgroundColor3 = BG
-Main.BackgroundTransparency = 1
-Main.ClipsDescendants = true
-corner(Main, 10)
-stroke(Main, Color3.fromRGB(70,70,75), 1.5, 0.3)
-
-local BackgroundImage = Instance.new("ImageLabel")
-BackgroundImage.Parent = Main
-BackgroundImage.Size = UDim2.new(1, 0, 1, 0)
-BackgroundImage.BackgroundTransparency = 1
-BackgroundImage.Image = HUB_IMAGE_ID
-BackgroundImage.ScaleType = Enum.ScaleType.Crop
-corner(BackgroundImage, 10)
-
--- HEADER
-local Top = Instance.new("Frame")
-Top.Parent = Main
-Top.Size = UDim2.new(1, 0, 0, 40)
-Top.BackgroundColor3 = Color3.fromRGB(22,22,25)
-Top.BackgroundTransparency = 0.4
-Top.ZIndex = 5
-
-local Title = Instance.new("TextLabel")
-Title.Parent = Top
-Title.BackgroundTransparency = 1
-Title.Position = UDim2.new(0, 14, 0, 0)
-Title.Size = UDim2.new(1, -100, 1, 0)
-Title.Font = Enum.Font.GothamBold
-Title.Text = "NAM THẦN HUB | Blox Fruits & 99 Night"
-Title.TextColor3 = WHITE
-Title.TextSize = 15
-Title.TextXAlignment = Enum.TextXAlignment.Left
-
-local Minimize = Instance.new("TextButton")
-Minimize.Parent = Top
-Minimize.Size = UDim2.new(0, 26, 0, 26)
-Minimize.Position = UDim2.new(1, -66, 0.5, -13)
-Minimize.BackgroundColor3 = Color3.fromRGB(40,40,45)
-Minimize.Text = "—"
-Minimize.TextColor3 = WHITE
-corner(Minimize, 5)
-
-local Close = Instance.new("TextButton")
-Close.Parent = Top
-Close.Size = UDim2.new(0, 26, 0, 26)
-Close.Position = UDim2.new(1, -34, 0.5, -13)
-Close.BackgroundColor3 = Color3.fromRGB(40,40,45)
-Close.Text = "×"
-Close.TextColor3 = WHITE
-corner(Close, 5)
-
--- SIDEBAR
-local Sidebar = Instance.new("Frame")
-Sidebar.Parent = Main
-Sidebar.Position = UDim2.new(0, 8, 0, 48)
-Sidebar.Size = UDim2.new(0, 180, 1, -56)
-Sidebar.BackgroundColor3 = PANEL
-Sidebar.BackgroundTransparency = 0.4
-Sidebar.ZIndex = 5
-corner(Sidebar, 6)
-
-local SideSearch = Instance.new("TextBox")
-SideSearch.Parent = Sidebar
-SideSearch.Position = UDim2.new(0, 8, 0, 8)
-SideSearch.Size = UDim2.new(1, -16, 0, 32)
-SideSearch.BackgroundColor3 = Color3.fromRGB(15,15,18)
-SideSearch.PlaceholderText = "  Tìm kiếm danh mục..."
-SideSearch.TextColor3 = WHITE
-SideSearch.Font = Enum.Font.Gotham
-SideSearch.TextSize = 11
-corner(SideSearch, 5)
-
-local CategoryScroll = Instance.new("ScrollingFrame")
-CategoryScroll.Parent = Sidebar
-CategoryScroll.Position = UDim2.new(0, 6, 0, 46)
-CategoryScroll.Size = UDim2.new(1, -12, 1, -54)
-CategoryScroll.BackgroundTransparency = 1
-CategoryScroll.ScrollBarThickness = 2
-CategoryScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
-
-local CategoryLayout = Instance.new("UIListLayout")
-CategoryLayout.Parent = CategoryScroll
-CategoryLayout.Padding = UDim.new(0, 4)
-
--- CONTENT
-local Content = Instance.new("Frame")
-Content.Parent = Main
-Content.Position = UDim2.new(0, 196, 0, 48)
-Content.Size = UDim2.new(1, -204, 1, -56)
-Content.BackgroundColor3 = PANEL
-Content.BackgroundTransparency = 0.4
-Content.ZIndex = 5
-corner(Content, 6)
-
-local SectionTitle = Instance.new("TextLabel")
-SectionTitle.Parent = Content
-SectionTitle.Position = UDim2.new(0, 14, 0, 10)
-SectionTitle.Size = UDim2.new(1, -28, 0, 25)
-SectionTitle.BackgroundTransparency = 1
-SectionTitle.Text = "BLOX FRUIT"
-SectionTitle.TextColor3 = WHITE
-SectionTitle.Font = Enum.Font.GothamBold
-SectionTitle.TextSize = 14
-SectionTitle.TextXAlignment = Enum.TextXAlignment.Left
-
-local ScriptView = Instance.new("Frame")
-ScriptView.Parent = Content
-ScriptView.Position = UDim2.new(0, 0, 0, 45)
-ScriptView.Size = UDim2.new(1, 0, 1, -45)
-ScriptView.BackgroundTransparency = 1
-
-local ContentSearch = Instance.new("TextBox")
-ContentSearch.Parent = ScriptView
-ContentSearch.Position = UDim2.new(0, 12, 0, 0)
-ContentSearch.Size = UDim2.new(1, -24, 0, 32)
-ContentSearch.BackgroundColor3 = Color3.fromRGB(15,15,18)
-ContentSearch.PlaceholderText = "  Tìm kiếm chức năng..."
-ContentSearch.TextColor3 = WHITE
-ContentSearch.Font = Enum.Font.Gotham
-ContentSearch.TextSize = 11
-corner(ContentSearch, 5)
-
-local List = Instance.new("ScrollingFrame")
-List.Parent = ScriptView
-List.Position = UDim2.new(0, 12, 0, 38)
-List.Size = UDim2.new(1, -24, 1, -58)
-List.BackgroundTransparency = 1
-List.ScrollBarThickness = 4
-List.AutomaticCanvasSize = Enum.AutomaticSize.Y
-
-local Layout = Instance.new("UIListLayout")
-Layout.Parent = List
-Layout.Padding = UDim.new(0, 6)
-
-local OtherView = Instance.new("Frame")
-OtherView.Parent = Content
-OtherView.Position = UDim2.new(0, 0, 0, 45)
-OtherView.Size = UDim2.new(1, 0, 1, -45)
-OtherView.BackgroundTransparency = 1
-OtherView.Visible = false
-
--- NÚT COPY KEY REALKID
-local CopyKeyBtn = Instance.new("TextButton")
-CopyKeyBtn.Parent = OtherView
-CopyKeyBtn.Position = UDim2.new(0, 12, 0, 10)
-CopyKeyBtn.Size = UDim2.new(1, -24, 0, 40)
-CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40,80,120) 
-CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
-CopyKeyBtn.TextColor3 = WHITE
-CopyKeyBtn.TextSize = 12
-CopyKeyBtn.Font = Enum.Font.GothamBold
-corner(CopyKeyBtn, 6)
-
-local KeyText = Instance.new("TextLabel")
-KeyText.Parent = OtherView
-KeyText.Position = UDim2.new(0, 12, 0, 55)
-KeyText.Size = UDim2.new(1, -24, 0, 30)
-KeyText.BackgroundColor3 = Color3.fromRGB(30,30,35)
-KeyText.Text = REALKID_KEY
-KeyText.TextColor3 = GRAY
-KeyText.TextSize = 10
-KeyText.Font = Enum.Font.Code
-KeyText.TextWrapped = true
-corner(KeyText, 4)
-
-CopyKeyBtn.MouseButton1Click:Connect(function()
-    if setclipboard then
-        setclipboard(REALKID_KEY)
-        CopyKeyBtn.Text = "✅ ĐÃ COPY KEY REALKID!"
-        CopyKeyBtn.BackgroundColor3 = GREEN
-        task.wait(2)
-        CopyKeyBtn.Text = "📋 NHẤN ĐỂ COPY KEY REALKID"
-        CopyKeyBtn.BackgroundColor3 = Color3.fromRGB(40,80,120)
+-- =========================================================
+-- CHÈN ẢNH NỀN KAISER VÀO BÊN TRONG FLUENT UI
+-- =========================================================
+task.spawn(function()
+    task.wait(2)
+    -- Tìm Fluent UI trong PlayerGui (vì đã chuyển sang đây)
+    local FluentGui = nil
+    for _, gui in pairs(PlayerGui:GetChildren()) do
+        if gui:IsA("ScreenGui") and (gui.Name == "Fluent" or gui.Name:find("Fluent")) then
+            FluentGui = gui
+            break
+        end
+    end
+    
+    if FluentGui then
+        local MainFrame = nil
+        for _, obj in pairs(FluentGui:GetDescendants()) do
+            if obj:IsA("Frame") and obj.Size.X.Offset > 500 and obj.Size.Y.Offset > 400 then
+                MainFrame = obj
+                break
+            end
+        end
+        
+        if MainFrame then
+            local BgImage = Instance.new("ImageLabel")
+            BgImage.Name = "KaiserBackground"
+            BgImage.Parent = MainFrame
+            BgImage.Size = UDim2.new(1, 0, 1, 0)
+            BgImage.BackgroundTransparency = 1
+            BgImage.Image = "rbxassetid://131028275663459"
+            BgImage.ScaleType = Enum.ScaleType.Crop
+            BgImage.ImageTransparency = 0.5
+            BgImage.ZIndex = 1
+            
+            local Overlay = Instance.new("Frame")
+            Overlay.Name = "DarkOverlay"
+            Overlay.Parent = MainFrame
+            Overlay.Size = UDim2.new(1, 0, 1, 0)
+            Overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+            Overlay.BackgroundTransparency = 0.5
+            Overlay.BorderSizePixel = 0
+            Overlay.ZIndex = 2
+            
+            for _, child in pairs(MainFrame:GetChildren()) do
+                if child:IsA("GuiObject") and child ~= BgImage and child ~= Overlay then
+                    child.ZIndex = math.max(child.ZIndex, 3)
+                end
+            end
+            print("[Kaiser Hub] Đã chèn ảnh nền thành công!")
+        else
+            warn("[Kaiser Hub] Không tìm thấy MainFrame!")
+        end
     else
-        CopyKeyBtn.Text = "❌ KHÔNG HỖ TRỢ COPY"
+        warn("[Kaiser Hub] Không tìm thấy FluentGui trong PlayerGui!")
     end
 end)
 
--- NÚT COPY KEY THẠCH
-local CopyThachBtn = Instance.new("TextButton")
-CopyThachBtn.Parent = OtherView
-CopyThachBtn.Position = UDim2.new(0, 12, 0, 100)
-CopyThachBtn.Size = UDim2.new(1, -24, 0, 40)
-CopyThachBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 70) 
-CopyThachBtn.Text = "📋 NHẤN ĐỂ COPY KEY THẠCH"
-CopyThachBtn.TextColor3 = WHITE
-CopyThachBtn.TextSize = 12
-CopyThachBtn.Font = Enum.Font.GothamBold
-corner(CopyThachBtn, 6)
+-- =========================================================
+-- MINI HUB (DÙNG PLAYERGUI)
+-- =========================================================
+local MiniGui = Instance.new("ScreenGui")
+MiniGui.Name = "KaiserMiniHub"
+MiniGui.ResetOnSpawn = false
+MiniGui.Parent = PlayerGui -- DÙNG PLAYERGUI THAY VÌ COREGUI
 
-local KeyThachText = Instance.new("TextLabel")
-KeyThachText.Parent = OtherView
-KeyThachText.Position = UDim2.new(0, 12, 0, 145)
-KeyThachText.Size = UDim2.new(1, -24, 0, 30)
-KeyThachText.BackgroundColor3 = Color3.fromRGB(30,30,35)
-KeyThachText.Text = THACH_KEY
-KeyThachText.TextColor3 = GRAY
-KeyThachText.TextSize = 10
-KeyThachText.Font = Enum.Font.Code
-KeyThachText.TextWrapped = true
-corner(KeyThachText, 4)
+local SMALL_SIZE = UDim2.new(0, 50, 0, 50)
+local BIG_SIZE = UDim2.new(0, 380, 0, 85)
 
-CopyThachBtn.MouseButton1Click:Connect(function()
-    if setclipboard then
-        setclipboard(THACH_KEY)
-        CopyThachBtn.Text = "✅ ĐÃ COPY KEY THẠCH!"
-        CopyThachBtn.BackgroundColor3 = GREEN
-        task.wait(2)
-        CopyThachBtn.Text = "📋 NHẤN ĐỂ COPY KEY THẠCH"
-        CopyThachBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 70)
-    else
-        CopyThachBtn.Text = "❌ KHÔNG HỖ TRỢ COPY"
+local MiniFrame = Instance.new("Frame")
+MiniFrame.Name = "MiniFrame"
+MiniFrame.Parent = MiniGui
+MiniFrame.Size = SMALL_SIZE
+MiniFrame.Position = UDim2.new(0.5, -25, 0, 20)
+MiniFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+MiniFrame.BackgroundTransparency = 0.1
+MiniFrame.BorderSizePixel = 0
+MiniFrame.Active = true
+MiniFrame.ClipsDescendants = true
+MiniFrame.ZIndex = 10
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(1, 0)
+UICorner.Parent = MiniFrame
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(60, 60, 70)
+UIStroke.Thickness = 1
+UIStroke.Parent = MiniFrame
+
+-- Avatar
+local AvatarImage = Instance.new("ImageLabel")
+AvatarImage.Parent = MiniFrame
+AvatarImage.Size = UDim2.new(0, 50, 0, 50)
+AvatarImage.Position = UDim2.new(0, 0, 0, 0)
+AvatarImage.BackgroundTransparency = 1
+AvatarImage.Image = "rbxthumb://type=AvatarHeadShot&id="..Player.UserId.."&w=150&h=150"
+AvatarImage.ScaleType = Enum.ScaleType.Crop
+AvatarImage.ZIndex = 11
+local ImgCorner = Instance.new("UICorner")
+ImgCorner.CornerRadius = UDim.new(1, 0)
+ImgCorner.Parent = AvatarImage
+
+-- InfoContainer
+local InfoContainer = Instance.new("Frame")
+InfoContainer.Parent = MiniFrame
+InfoContainer.Size = UDim2.new(1, -60, 1, 0)
+InfoContainer.Position = UDim2.new(0, 55, 0, 0)
+InfoContainer.BackgroundTransparency = 1
+InfoContainer.ZIndex = 11
+
+-- Name
+local NameLabel = Instance.new("TextLabel")
+NameLabel.Parent = InfoContainer
+NameLabel.Size = UDim2.new(0, 150, 0, 20)
+NameLabel.Position = UDim2.new(0, 5, 0, 8)
+NameLabel.BackgroundTransparency = 1
+NameLabel.Text = Player.DisplayName
+NameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+NameLabel.TextSize = 14
+NameLabel.Font = Enum.Font.GothamBold
+NameLabel.TextXAlignment = Enum.TextXAlignment.Left
+NameLabel.ZIndex = 12
+
+-- Time
+local TimeLabel = Instance.new("TextLabel")
+TimeLabel.Parent = InfoContainer
+TimeLabel.Size = UDim2.new(0, 80, 0, 20)
+TimeLabel.Position = UDim2.new(1, -85, 0, 8)
+TimeLabel.BackgroundTransparency = 1
+TimeLabel.Text = "0m 0s"
+TimeLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+TimeLabel.TextSize = 12
+TimeLabel.Font = Enum.Font.Gotham
+TimeLabel.TextXAlignment = Enum.TextXAlignment.Right
+TimeLabel.ZIndex = 12
+
+-- FPS
+local FpsLabel = Instance.new("TextLabel")
+FpsLabel.Parent = InfoContainer
+FpsLabel.Size = UDim2.new(0, 80, 0, 20)
+FpsLabel.Position = UDim2.new(0, 5, 0, 30)
+FpsLabel.BackgroundTransparency = 1
+FpsLabel.Text = "0 FPS"
+FpsLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+FpsLabel.TextSize = 12
+FpsLabel.Font = Enum.Font.GothamBold
+FpsLabel.TextXAlignment = Enum.TextXAlignment.Left
+FpsLabel.ZIndex = 12
+
+-- Ping
+local PingLabel = Instance.new("TextLabel")
+PingLabel.Parent = InfoContainer
+PingLabel.Size = UDim2.new(0, 80, 0, 20)
+PingLabel.Position = UDim2.new(0, 90, 0, 30)
+PingLabel.BackgroundTransparency = 1
+PingLabel.Text = "0 ms"
+PingLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+PingLabel.TextSize = 12
+PingLabel.Font = Enum.Font.GothamBold
+PingLabel.TextXAlignment = Enum.TextXAlignment.Left
+PingLabel.ZIndex = 12
+
+-- Players
+local PlayersLabel = Instance.new("TextLabel")
+PlayersLabel.Parent = InfoContainer
+PlayersLabel.Size = UDim2.new(0, 150, 0, 20)
+PlayersLabel.Position = UDim2.new(0, 5, 0, 50)
+PlayersLabel.BackgroundTransparency = 1
+PlayersLabel.Text = "Players: 1/"..#Players:GetPlayers()
+PlayersLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+PlayersLabel.TextSize = 11
+PlayersLabel.Font = Enum.Font.Gotham
+PlayersLabel.TextXAlignment = Enum.TextXAlignment.Left
+PlayersLabel.ZIndex = 12
+
+-- OpenBtn
+local OpenBtn = Instance.new("TextButton")
+OpenBtn.Parent = InfoContainer
+OpenBtn.Size = UDim2.new(0, 80, 0, 25)
+OpenBtn.Position = UDim2.new(1, -85, 1, -30)
+OpenBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+OpenBtn.Text = "Mở Hub"
+OpenBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+OpenBtn.TextSize = 12
+OpenBtn.Font = Enum.Font.GothamBold
+OpenBtn.BorderSizePixel = 0
+OpenBtn.ZIndex = 13
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 5)
+BtnCorner.Parent = OpenBtn
+
+-- Hiệu ứng Hover
+local isExpanded = false
+local function Expand()
+    if isExpanded then return end
+    isExpanded = true
+    InfoContainer.Visible = true
+    local tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    TweenService:Create(MiniFrame, tweenInfo, { Size = BIG_SIZE, Position = UDim2.new(0.5, -190, 0, 20) }):Play()
+    TweenService:Create(UICorner, tweenInfo, { CornerRadius = UDim.new(0, 10) }):Play()
+end
+local function Collapse()
+    if not isExpanded then return end
+    isExpanded = false
+    local tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    TweenService:Create(MiniFrame, tweenInfo, { Size = SMALL_SIZE, Position = UDim2.new(0.5, -25, 0, 20) }):Play()
+    TweenService:Create(UICorner, tweenInfo, { CornerRadius = UDim.new(1, 0) }):Play()
+    task.delay(0.3, function() if not isExpanded then InfoContainer.Visible = false end end)
+end
+MiniFrame.MouseEnter:Connect(Expand)
+MiniFrame.MouseLeave:Connect(Collapse)
+InfoContainer.Visible = false
+
+-- Xử lý nút Mở Hub
+OpenBtn.MouseButton1Click:Connect(function()
+    local FluentGui = nil
+    for _, gui in pairs(PlayerGui:GetChildren()) do
+        if gui:IsA("ScreenGui") and (gui.Name == "Fluent" or gui.Name:find("Fluent")) then
+            FluentGui = gui
+            break
+        end
     end
+    if FluentGui then
+        FluentGui.Enabled = true
+    else
+        Fluent:Notify({ Title = "Lỗi", Content = "Không tìm thấy Fluent UI!", Duration = 5 })
+    end
+    Collapse()
 end)
 
-local Status = Instance.new("TextLabel")
-Status.Parent = Content
-Status.Position = UDim2.new(0, 14, 1, -24)
-Status.Size = UDim2.new(1, -28, 0, 18)
-Status.BackgroundTransparency = 1
-Status.Text = "● Hệ thống sẵn sàng"
-Status.TextColor3 = GREEN
-Status.Font = Enum.Font.Gotham
-Status.TextSize = 10
+-- =========================================================
+-- THANH THÔNG SỐ DỌC (FPS & TIME)
+-- =========================================================
+local StatsFrame = Instance.new("Frame")
+StatsFrame.Name = "StatsFrame"
+StatsFrame.Parent = MiniGui
+StatsFrame.Size = UDim2.new(0, 35, 0, 100)
+StatsFrame.Position = UDim2.new(1, -50, 0.5, -50)
+StatsFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+StatsFrame.BackgroundTransparency = 0.2
+StatsFrame.BorderSizePixel = 0
+StatsFrame.Active = true
+StatsFrame.Draggable = true
 
--- ==================== ĐOẠN SCRIPT KAITUN GỐC ====================
-local KAITUN_SCRIPT = [[
-getgenv().Configs = {
-    ["Key"] = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"; 
-    ["Quest"] = {
-        ["Evo Race V1"] = true; ["Evo Race V2"] = true; ["RGB Haki"] = true; ["Pull Lerver"] = true;
-    };
-    Sword = {
-        "Dual-Headed Blade"; "Smoke Admiral"; "Wardens Sword"; "Cutlass"; "Katana"; "Dual Katana"; "Triple Katana"; "Iron Mace"; "Saber"; "Pole (1st Form)"; "Gravity Blade"; "Longsword"; "Rengoku"; "Midnight Blade"; "Soul Cane"; "Bisento"; "Yama"; "Tushita"; "Cursed Dual Katana";
-    };
-    Gun = {
-        "Skull Guitar"; "Kabucha"; "Venom Bow"; "Musket"; "Flintlock"; "Refined Slingshot"; "Magma Blaster"; "Dual Flintlock"; "Cannon"; "Bizarre Revolver"; "Bazooka";
-    };
-    ["Auto Active Race V4"] = true; ["FPS Limit"] = 60; ["Auto Load"] = true; ["Boost FPS"] = true; ["Hop Fruits"] = true; 
-    ["Hop Near"] = {Enabled = false; Distance = 500;};
-    ["Webhook"] = { ["URL"] = ""; ["Interval"] = 300; };
+local StatsCorner = Instance.new("UICorner")
+StatsCorner.CornerRadius = UDim.new(0, 8)
+StatsCorner.Parent = StatsFrame
+
+local StatsStroke = Instance.new("UIStroke")
+StatsStroke.Color = Color3.fromRGB(60, 60, 70)
+StatsStroke.Thickness = 1
+StatsStroke.Parent = StatsFrame
+
+local FpsLabelStats = Instance.new("TextLabel")
+FpsLabelStats.Parent = StatsFrame
+FpsLabelStats.Size = UDim2.new(1, 0, 0, 50)
+FpsLabelStats.Position = UDim2.new(0, 0, 0, 0)
+FpsLabelStats.BackgroundTransparency = 1
+FpsLabelStats.Text = "0\nFPS"
+FpsLabelStats.TextColor3 = Color3.fromRGB(150, 255, 150)
+FpsLabelStats.TextSize = 11
+FpsLabelStats.Font = Enum.Font.GothamBold
+FpsLabelStats.TextWrapped = true
+
+local TimeLabelStats = Instance.new("TextLabel")
+TimeLabelStats.Parent = StatsFrame
+TimeLabelStats.Size = UDim2.new(1, 0, 0, 50)
+TimeLabelStats.Position = UDim2.new(0, 0, 0, 50)
+TimeLabelStats.BackgroundTransparency = 1
+TimeLabelStats.Text = "0h\n0m"
+TimeLabelStats.TextColor3 = Color3.fromRGB(200, 255, 200)
+TimeLabelStats.TextSize = 11
+TimeLabelStats.Font = Enum.Font.GothamBold
+TimeLabelStats.TextWrapped = true
+
+-- Cập nhật thông số
+local startTime = tick()
+local lastFrame = tick()
+RunService.RenderStepped:Connect(function()
+    local now = tick()
+    local delta = now - lastFrame
+    lastFrame = now
+
+    local fps = math.floor(1 / delta)
+    local elapsed = tick() - startTime
+    local hours = math.floor(elapsed / 3600)
+    local mins = math.floor((elapsed % 3600) / 60)
+    local secs = math.floor(elapsed % 60)
+
+    FpsLabelStats.Text = tostring(fps) .. "\nFPS"
+    TimeLabelStats.Text = string.format("%dh\n%dm", hours, mins)
+
+    if fps > 40 then FpsLabelStats.TextColor3 = Color3.fromRGB(150, 255, 150)
+    elseif fps > 20 then FpsLabelStats.TextColor3 = Color3.fromRGB(255, 255, 150)
+    else FpsLabelStats.TextColor3 = Color3.fromRGB(255, 150, 150) end
+
+    if TimeLabel then TimeLabel.Text = string.format("%dm %ds", mins, secs) end
+    if FpsLabel then FpsLabel.Text = tostring(fps) .. " FPS" end
+    if PingLabel then
+        local ping = math.floor(Player:GetNetworkPing() * 1000)
+        PingLabel.Text = tostring(ping) .. " ms"
+        if ping < 80 then PingLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+        elseif ping < 150 then PingLabel.TextColor3 = Color3.fromRGB(255, 255, 150)
+        else PingLabel.TextColor3 = Color3.fromRGB(255, 150, 150) end
+    end
+    if PlayersLabel then PlayersLabel.Text = "Players: " .. #Players:GetPlayers() .. "/" .. Players.MaxPlayers end
+end)
+
+-- =========================================================
+-- LOGIC SCRIPT KAISER (DANH SÁCH SCRIPT)
+-- =========================================================
+local Tabs = {
+    Main = Window:AddTab({ Title = "Trang Chủ", Icon = "home" }),
+    Scripts = Window:AddTab({ Title = "Kho Script", Icon = "folder" }),
+    Settings = Window:AddTab({ Title = "Cài Đặt", Icon = "settings" }),
 }
+
+if success2 and success3 then
+    InterfaceManager:SetLibrary(Fluent)
+    SaveManager:SetLibrary(Fluent)
+    SaveManager:IgnoreThemeSettings()
+    SaveManager:SetIgnoreIndexes({})
+    InterfaceManager:SetFolder("KaiserHub")
+    SaveManager:SetFolder("KaiserHub/Configs")
+    InterfaceManager:BuildInterfaceSection(Tabs.Settings)
+    SaveManager:BuildConfigSection(Tabs.Settings)
+else
+    warn("[Kaiser Hub] Không tải được Addon SaveManager/InterfaceManager!")
+end
+
+local REALKID_KEY = "chx có"
+local THACH_KEY = "chx có"
+local KAITUN_SCRIPT = [[
+getgenv().Configs = { ["Key"] = "TRAU_0C63DE0094FF84E2C337D6DF94047A4E264304D238B8378C"; ["Quest"] = { ["Evo Race V1"] = true; ["Evo Race V2"] = true; ["RGB Haki"] = true; ["Pull Lerver"] = true; }; Sword = { "Dual-Headed Blade"; "Smoke Admiral"; "Wardens Sword"; "Cutlass"; "Katana"; "Dual Katana"; "Triple Katana"; "Iron Mace"; "Saber"; "Pole (1st Form)"; "Gravity Blade"; "Longsword"; "Rengoku"; "Midnight Blade"; "Soul Cane"; "Bisento"; "Yama"; "Tushita"; "Cursed Dual Katana"; }; Gun = { "Skull Guitar"; "Kabucha"; "Venom Bow"; "Musket"; "Flintlock"; "Refined Slingshot"; "Magma Blaster"; "Dual Flintlock"; "Cannon"; "Bizarre Revolver"; "Bazooka"; }; ["Auto Active Race V4"] = true; ["FPS Limit"] = 60; ["Auto Load"] = true; ["Boost FPS"] = true; ["Hop Fruits"] = true; ["Hop Near"] = {Enabled = false; Distance = 500;}; ["Webhook"] = { ["URL"] = ""; ["Interval"] = 300; }; }
 loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua"))()
 ]]
 
-local Scripts = {
-    -- BLOX FRUIT
-    { Name = "REALKID KAITUN", Description = "Auto Farm Kaitun (Có Key)", URL = "KAITUN_LOCAL", Category = "BLOX FRUIT", IsKaitun = true },
+local ScriptsData = {
+    { Name = "REALKID KAITUN", Description = "Auto Farm Kaitun (Có Key)", URL = "KAITUN_LOCAL", Category = "BLOX FRUIT" },
     { Name = "REALKID HUB", Description = "Có key, ngon", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
     { Name = "NIGHT HUB", Description = "Yêu cầu Key", URL = "https://nighthub.site/loader.lua", Category = "BLOX FRUIT" },
     { Name = "REDz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v5.luau", Category = "BLOX FRUIT" },
     { Name = "Rubu Basic", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/kazzzmo/nani/refs/heads/main/rububasic.lua", Category = "BLOX FRUIT" },
     { Name = "QuantumX", Description = "Miễn phí, có gom quái", URL = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua", Category = "BLOX FRUIT" },
-    { Name = "Ovaz HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Ovaz/v5.luau", Category = "BLOX FRUIT" },
-    { Name = "Sunz", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Sunz/v4.luau", Category = "BLOX FRUIT" },
-    { Name = "Aquamarine HUB", Description = "Không cần Key", URL = "https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Aquamarine/v5.luau", Category = "BLOX FRUIT" },
-    { Name = "Script PVP", Description = "Yêu cầu Key", URL = "https://raw.githubusercontent.com/cokeboysclient/cokeboys-bloxfruits/refs/heads/main/main.lua", Category = "BLOX FRUIT" },
-    
-    -- 99 NIGHT (Đã xóa VW)
     { Name = "RINGTA", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/wehibuyfgyuwe/99nights.github.io/refs/heads/main/ringta.lua", Category = "99 NIGHT" },
     { Name = "KIXDEV", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/Kixdev/99NITF/main/script", Category = "99 NIGHT" },
     { Name = "FOXNAME", Description = "99 Night Script", URL = "https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua", Category = "99 NIGHT" },
 }
 
-local Categories = { "BLOX FRUIT", "99 NIGHT", "KHÁC" }
-local currentCategory, searchText, categoryButtons = "BLOX FRUIT", "", {}
-
-local function SetStatus(msg, color) Status.Text = "● " .. msg; Status.TextColor3 = color or WHITE end
-
 local function LoadScript(data)
-    if not data.URL or data.URL == "" then SetStatus("URL trống", RED) return end
-    if type(loadstring) ~= "function" then SetStatus("Không hỗ trợ loadstring", RED) return end
-    SetStatus("Đang tải " .. data.Name .. "...", ACCENT)
+    if type(loadstring) ~= "function" then return end
+    Fluent:Notify({ Title = "Đang Tải", Content = "Đang tải " .. data.Name .. "...", Duration = 3 })
     task.spawn(function()
         local ok, err = pcall(function()
-            if data.URL == "KAITUN_LOCAL" then
-                local func, compileError = loadstring(KAITUN_SCRIPT)
-                if not func then error(compileError or "Lỗi biên dịch Kaitun") end
-                func()
-            else
-                local source = game:HttpGet(data.URL)
-                if type(source) ~= "string" or source == "" then error("Không thể tải script") end
-                local func, compileError = loadstring(source)
-                if not func then error(compileError or "Lỗi biên dịch") end
-                func()
-            end
+            if data.URL == "KAITUN_LOCAL" then loadstring(KAITUN_SCRIPT)() else loadstring(game:HttpGet(data.URL))() end
         end)
-        if ok then SetStatus("Đã tải: " .. data.Name, GREEN) else SetStatus("Lỗi: " .. tostring(err), RED) end
+        if ok then Fluent:Notify({ Title = "Thành Công", Content = "Đã tải: " .. data.Name, Duration = 3 }) else Fluent:Notify({ Title = "Lỗi", Content = "Lỗi: " .. tostring(err), Duration = 5 }) end
     end)
 end
 
-local function ClearList()
-    for _, child in ipairs(List:GetChildren()) do if child:IsA("Frame") then child:Destroy() end end
-end
+Tabs.Main:AddParagraph({ Title = "Chào Mừng Đến Với KAISER HUB", Content = "Phiên bản Fluent UI - Tích hợp Mini Hub.\nHãy rê chuột vào Avatar để mở rộng thanh Mini Hub!" })
+local BloxFruitSection = Tabs.Scripts:AddSection("BLOX FRUIT")
+for _, data in ipairs(ScriptsData) do if data.Category == "BLOX FRUIT" then BloxFruitSection:AddButton({ Title = data.Name, Description = data.Description, Callback = function() LoadScript(data) end }) end end
+local NightSection = Tabs.Scripts:AddSection("99 NIGHT")
+for _, data in ipairs(ScriptsData) do if data.Category == "99 NIGHT" then NightSection:AddButton({ Title = data.Name, Description = data.Description, Callback = function() LoadScript(data) end }) end end
+local KeySection = Tabs.Settings:AddSection("Quản Lý Key")
+KeySection:AddButton({ Title = "Copy Key REALKID", Description = "Sao chép key REALKID vào clipboard", Callback = function() if setclipboard then setclipboard(REALKID_KEY); Fluent:Notify({ Title = "Đã Copy", Content = "Key REALKID đã được sao chép!", Duration = 3 }) end end })
+KeySection:AddButton({ Title = "Copy Key THẠCH", Description = "Sao chép key THẠCH vào clipboard", Callback = function() if setclipboard then setclipboard(THACH_KEY); Fluent:Notify({ Title = "Đã Copy", Content = "Key THẠCH đã được sao chép!", Duration = 3 }) end end })
 
-local function ShowScriptMenu(data, button)
-    local oldMenu = Main:FindFirstChild("ScriptMenu")
-    if oldMenu then oldMenu:Destroy() end
-    local Menu = Instance.new("Frame")
-    Menu.Name = "ScriptMenu"
-    Menu.Parent = Main
-    Menu.Size = UDim2.new(0, 140, 0, 80)
-    local bPos, mPos = button.AbsolutePosition, Main.AbsolutePosition
-    Menu.Position = UDim2.new(0, bPos.X - mPos.X - 60, 0, bPos.Y - mPos.Y + 30)
-    Menu.BackgroundColor3 = Color3.fromRGB(30,30,35)
-    Menu.ZIndex = 50
-    corner(Menu, 6)
-
-    local LoadBtn = Instance.new("TextButton")
-    LoadBtn.Parent = Menu
-    LoadBtn.Size = UDim2.new(1, -10, 0, 28)
-    LoadBtn.Position = UDim2.new(0, 5, 0, 5)
-    LoadBtn.BackgroundColor3 = ROW_BG
-    LoadBtn.Text = "Tải Script"
-    LoadBtn.TextColor3 = WHITE
-    LoadBtn.TextSize = 11
-    LoadBtn.Font = Enum.Font.Gotham
-    corner(LoadBtn, 4)
-    LoadBtn.MouseButton1Click:Connect(function() 
-        LoadScript(data)
-        Menu:Destroy() 
-    end)
-
-    local CopyBtn = Instance.new("TextButton")
-    CopyBtn.Parent = Menu
-    CopyBtn.Size = UDim2.new(1, -10, 0, 28)
-    CopyBtn.Position = UDim2.new(0, 5, 0, 38)
-    CopyBtn.BackgroundColor3 = ROW_BG
-    CopyBtn.Text = "Copy URL"
-    CopyBtn.TextColor3 = WHITE
-    CopyBtn.TextSize = 11
-    CopyBtn.Font = Enum.Font.Gotham
-    corner(CopyBtn, 4)
-    CopyBtn.MouseButton1Click:Connect(function()
-        if setclipboard then 
-            setclipboard(data.URL == "KAITUN_LOCAL" and "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua" or data.URL)
-            SetStatus("Đã copy URL", GREEN) 
-        else 
-            SetStatus("Không hỗ trợ setclipboard", RED) 
-        end
-        Menu:Destroy()
-    end)
-end
-
-local function CreateRow(data)
-    local Row = Instance.new("Frame")
-    Row.Parent = List
-    Row.Size = UDim2.new(1, -6, 0, 52)
-    Row.BackgroundColor3 = ROW_BG
-    Row.BackgroundTransparency = 0.45
-    corner(Row, 6)
-    stroke(Row, Color3.fromRGB(80,80,85), 1, 0.4)
-
-    local Name = Instance.new("TextLabel")
-    Name.Parent = Row
-    Name.Position = UDim2.new(0, 12, 0, 5)
-    Name.Size = UDim2.new(1, -90, 0, 18)
-    Name.BackgroundTransparency = 1
-    Name.Text = data.Name
-    Name.TextColor3 = WHITE
-    Name.TextSize = 12
-    Name.Font = Enum.Font.GothamBold
-    Name.TextXAlignment = Enum.TextXAlignment.Left
-
-    local Description = Instance.new("TextLabel")
-    Description.Parent = Row
-    Description.Position = UDim2.new(0, 12, 0, 25)
-    Description.Size = UDim2.new(1, -90, 0, 14)
-    Description.BackgroundTransparency = 1
-    Description.Text = data.Description
-    Description.TextColor3 = GRAY
-    Description.TextSize = 10
-    Description.Font = Enum.Font.Gotham
-    Description.TextXAlignment = Enum.TextXAlignment.Left
-
-    local EyeBtn = Instance.new("ImageButton")
-    EyeBtn.Parent = Row
-    EyeBtn.AnchorPoint = Vector2.new(1, 0.5)
-    EyeBtn.Position = UDim2.new(1, -12, 0.5, 0)
-    EyeBtn.Size = UDim2.new(0, 34, 0, 34)
-    EyeBtn.BackgroundTransparency = 1
-    EyeBtn.Image = EYE_BUTTON_IMAGE_ID
-    EyeBtn.ScaleType = Enum.ScaleType.Fit
-    corner(EyeBtn, 4)
-
-    EyeBtn.MouseEnter:Connect(function() EyeBtn.ImageTransparency = 0.3 end)
-    EyeBtn.MouseLeave:Connect(function() EyeBtn.ImageTransparency = 0 end)
-    Row.MouseEnter:Connect(function() Row.BackgroundColor3 = ROW_HOVER end)
-    Row.MouseLeave:Connect(function() Row.BackgroundColor3 = ROW_BG end)
-    EyeBtn.MouseButton1Click:Connect(function() ShowScriptMenu(data, EyeBtn) end)
-end
-
-local function Refresh()
-    ClearList()
-    local count = 0
-    for _, data in ipairs(Scripts) do
-        local catMatch = (data.Category == currentCategory) or (currentCategory == "KHÁC" and data.Category ~= "BLOX FRUIT")
-        local searchMatch = searchText == "" or string.find(string.lower(data.Name .. " " .. data.Description), searchText, 1, true) ~= nil
-        if catMatch and searchMatch then CreateRow(data); count += 1 end
-    end
-    if count == 0 then
-        local Empty = Instance.new("TextLabel")
-        Empty.Parent = List
-        Empty.Size = UDim2.new(1, -6, 0, 40)
-        Empty.BackgroundTransparency = 1
-        Empty.Text = "Không tìm thấy script nào"
-        Empty.TextColor3 = GRAY
-        Empty.Font = Enum.Font.Gotham
-    end
-end
-
-local function SelectCategory(category)
-    currentCategory = category
-    SectionTitle.Text = string.upper(category)
-    ScriptView.Visible = (category ~= "KHÁC")
-    OtherView.Visible = (category == "KHÁC")
-    for name, button in pairs(categoryButtons) do
-        local selected = name == category
-        button.TextColor3 = selected and WHITE or GRAY
-        button.BackgroundColor3 = selected and ROW_HOVER or PANEL
-        local indicator = button:FindFirstChild("SelectedBar")
-        if indicator then indicator.Visible = selected end
-    end
-    Refresh()
-end
-
-for index, category in ipairs(Categories) do
-    local Button = Instance.new("TextButton")
-    Button.Parent = CategoryScroll
-    Button.Size = UDim2.new(1, -2, 0, 32)
-    Button.BackgroundColor3 = PANEL
-    Button.BackgroundTransparency = 0.4
-    Button.Text = "   " .. category
-    Button.TextColor3 = GRAY
-    Button.TextSize = 12
-    Button.Font = Enum.Font.GothamBold
-    Button.TextXAlignment = Enum.TextXAlignment.Left
-    Button.LayoutOrder = index
-    corner(Button, 5)
-
-    local Bar = Instance.new("Frame")
-    Bar.Name = "SelectedBar"
-    Bar.Parent = Button
-    Bar.Position = UDim2.new(0, 0, 0.2, 0)
-    Bar.Size = UDim2.new(0, 3, 0.6, 0)
-    Bar.BackgroundColor3 = WHITE
-    Bar.Visible = false
-    corner(Bar, 2)
-
-    categoryButtons[category] = Button
-    Button.MouseButton1Click:Connect(function() SelectCategory(category) end)
-end
-
-SideSearch:GetPropertyChangedSignal("Text"):Connect(function()
-    local query = string.lower(SideSearch.Text)
-    for category, button in pairs(categoryButtons) do
-        button.Visible = query == "" or string.find(string.lower(category), query, 1, true) ~= nil
-    end
-end)
-
-ContentSearch:GetPropertyChangedSignal("Text"):Connect(function()
-    searchText = string.lower(ContentSearch.Text)
-    Refresh()
-end)
-
-local minimized = false
-local normalSize = UDim2.new(0, 640, 0, 480)
-local function ResizeHub(size) Main:TweenSize(size, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.18, true) end
-
-Minimize.MouseButton1Click:Connect(function()
-    minimized = not minimized
-    Sidebar.Visible = not minimized
-    Content.Visible = not minimized
-    ResizeHub(minimized and UDim2.new(0, 640, 0, 40) or normalSize)
-    Minimize.Text = minimized and "+" or "—"
-end)
-
-Close.MouseButton1Click:Connect(function() Main.Visible = false end)
-
-local dragging, dragStart, startPos
-Top.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = true; dragStart = input.Position; startPos = Main.Position end
-end)
-UIS.InputChanged:Connect(function(input)
-    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
-        local delta = input.Position - dragStart
-        Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-    end
-end)
-UIS.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
-end)
-
-local ToggleImage = Instance.new("ImageButton")
-ToggleImage.Name = "HubMenuToggle"
-ToggleImage.Parent = ScreenGui
-ToggleImage.Size = UDim2.new(0, 60, 0, 60)
-ToggleImage.Position = UDim2.new(0, 20, 0.5, -30)
-ToggleImage.BackgroundColor3 = BG
-ToggleImage.BackgroundTransparency = 0.12
-ToggleImage.Image = HUB_IMAGE_ID
-ToggleImage.ScaleType = Enum.ScaleType.Crop
-ToggleImage.ZIndex = 20
-corner(ToggleImage, 100)
-stroke(ToggleImage, ACCENT, 2, 0)
-
-local imageDragging, imageMoved = false, false
-local dragInput, dragStartPos, imageStartPos
-local DRAG_THRESHOLD = 6
-
-ToggleImage.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        imageDragging = true; imageMoved = false
-        dragInput = input; dragStartPos = input.Position; imageStartPos = ToggleImage.Position
-    end
-end)
-
-UIS.InputChanged:Connect(function(input)
-    if not imageDragging then return end
-    local isMouseMove = input.UserInputType == Enum.UserInputType.MouseMovement
-    local isTouchMove = dragInput and dragInput.UserInputType == Enum.UserInputType.Touch and input == dragInput
-    if isMouseMove or isTouchMove then
-        local delta = input.Position - dragStartPos
-        if math.abs(delta.X) > DRAG_THRESHOLD or math.abs(delta.Y) > DRAG_THRESHOLD then imageMoved = true end
-        if imageMoved then
-            ToggleImage.Position = UDim2.new(imageStartPos.X.Scale, imageStartPos.X.Offset + delta.X, imageStartPos.Y.Scale, imageStartPos.Y.Offset + delta.Y)
-        end
-    end
-end)
-
-UIS.InputEnded:Connect(function(input)
-    local released = input.UserInputType == Enum.UserInputType.MouseButton1 or (dragInput and dragInput.UserInputType == Enum.UserInputType.Touch and input == dragInput)
-    if imageDragging and released then
-        imageDragging = false; dragInput = nil
-        if not imageMoved then
-            Main.Visible = not Main.Visible
-            if Main.Visible and minimized then
-                minimized = false; Sidebar.Visible = true; Content.Visible = true
-                ResizeHub(normalSize); Minimize.Text = "—"
-            end
-        end
-    end
-end)
-
-Main.Visible = false
-SelectCategory(currentCategory)
+if success2 then SaveManager:LoadAutoloadConfig() end
+Fluent:Notify({ Title = "KAISER HUB", Content = "Mini Hub & Stats Bar đã sẵn sàng!", Duration = 5 })
+print("[Kaiser Hub] Đã chạy xong script!")
